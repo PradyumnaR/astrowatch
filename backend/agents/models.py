@@ -159,3 +159,6 @@ class ChatHistoryResponse(BaseModel):
     # Set when the conversation is paused on a calendar confirmation,
     # so a reloaded page can show the card again
     pendingConfirmation: Optional[PendingConfirmation] = None
+    # True once the conversation has reached MAX_STORED_MESSAGES; the
+    # frontend then disables input and points the user to "New chat"
+    conversationFull: bool = False

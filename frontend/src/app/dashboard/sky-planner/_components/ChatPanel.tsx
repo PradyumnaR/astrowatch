@@ -35,6 +35,7 @@ export default function ChatPanel() {
   const [isLoading, setIsLoading] = useState(false);
   const [isBusy, setIsBusy] = useState(false);
   const [historyLoading, setHistoryLoading] = useState(false);
+  const [conversationFull, setConversationFull] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null); // NEW
   const [elicitation, setElicitation] = useState<Elicitation | null>(null);
 
@@ -121,6 +122,14 @@ export default function ChatPanel() {
         } else if (event.type === "error") {
           setIsLoading(false);
           setStatusMessage(null);
+          setMessages((prev) => [
+            ...prev,
+            { id: assistantId, role: "assistant", content: event.message },
+          ]);
+        } else if (event.type === "conversation_full") {
+          setIsLoading(false);
+          setStatusMessage(null);
+          setConversationFull(true);
           setMessages((prev) => [
             ...prev,
             { id: assistantId, role: "assistant", content: event.message },
@@ -214,7 +223,12 @@ export default function ChatPanel() {
       .then((resp): Promise<ChatHistoryResponse> | ChatHistoryResponse =>
         resp.ok
           ? (resp.json() as Promise<ChatHistoryResponse>)
-          : { conversationId, messages: [], pendingConfirmation: null },
+          : {
+              conversationId,
+              messages: [],
+              pendingConfirmation: null,
+              conversationFull: false,
+            },
       )
       .then((data) => {
         setMessages(
@@ -226,6 +240,7 @@ export default function ChatPanel() {
         );
         // Paused on a calendar confirmation: show the card again
         setElicitation(data.pendingConfirmation ?? null);
+        setConversationFull(data.conversationFull ?? false);
       })
       .catch((err) => {
         if (err.name !== "AbortError") console.error("History error:", err);
@@ -238,7 +253,8 @@ export default function ChatPanel() {
     return () => controller.abort();
   }, [conversationId]);
 
-  const inputDisabled = isBusy || historyLoading || !conversationId;
+  const inputDisabled =
+    isBusy || historyLoading || !conversationId || conversationFull;
 
   // handles form submit event
   function handleSubmit(e: React.FormEvent) {
@@ -268,10 +284,12 @@ export default function ChatPanel() {
           <button
             onClick={startNewConversation}
             disabled={isBusy}
-            className="text-[11px] px-3 py-1 rounded-full
-              border border-aw-border text-aw-text-muted
-              hover:text-aw-text-sec transition-colors
-              disabled:opacity-30 disabled:cursor-not-allowed"
+            className={`text-[11px] px-3 py-1 rounded-full border transition-colors
+              disabled:opacity-30 disabled:cursor-not-allowed ${
+                conversationFull
+                  ? "border-aw-purple text-aw-purple bg-aw-purple/10"
+                  : "border-aw-border text-aw-text-muted hover:text-aw-text-sec"
+              }`}
           >
             New chat
           </button>
@@ -388,9 +406,11 @@ export default function ChatPanel() {
             disabled={inputDisabled}
             maxLength={4000}
             placeholder={
-              selectedPass
-                ? `Ask about ${selectedPass.satname}...`
-                : "Select a pass to get started..."
+              conversationFull
+                ? "This conversation is full — start a new chat"
+                : selectedPass
+                  ? `Ask about ${selectedPass.satname}...`
+                  : "Select a pass to get started..."
             }
             className="flex-1 bg-aw-tint border
             border-aw-border rounded-lg px-3 py-2

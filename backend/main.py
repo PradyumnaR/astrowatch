@@ -27,6 +27,7 @@ from agents.chat_v2 import (
     make_thread_id,
     stream_chat_with_tools_v2,
     stream_resume_v2,
+    conversation_is_full,
 )
 from agents.knowledge import search_knowledge_base
 from agents.chat import chat_with_tools
@@ -264,6 +265,17 @@ async def agents_chat_v2_stream(
 ):
 
     thread_id = make_thread_id(clerk_user_id, request.conversationId)
+    messages, _ = await get_chat_history(thread_id)
+    # Check if the conversation is full before starting a new turn
+    if conversation_is_full(messages):
+        raise HTTPException(
+            status_code=409,
+            detail={
+                "code": "conversation_full",
+                "message": "This conversation has reached its limit. "
+                "Start a new chat to keep going.",
+            },
+        )
     return StreamingResponse(
         stream_chat_with_tools_v2(
             message=request.message,
@@ -292,6 +304,7 @@ async def agents_chat_v2_history(
         conversationId=conversationId,
         messages=messages,
         pendingConfirmation=pending,
+        conversationFull=conversation_is_full(messages),
     )
 
 

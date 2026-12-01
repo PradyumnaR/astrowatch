@@ -13,7 +13,7 @@ from agents.models import ChatMessage, Location, SatellitePass
 # the value already in state. These matter once a checkpointer loads the
 # previous turn's state before the new turn starts.
 
-MAX_STORED_MESSAGES = 40  # ~20 exchanges; bounds prompt size and Redis memory
+MAX_STORED_MESSAGES = 20  # ~20 exchanges; bounds prompt size and Redis memory
 
 
 def append_messages(

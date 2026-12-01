@@ -4,12 +4,16 @@ import { auth } from "@clerk/nextjs/server";
 const BACKEND_URL =
   process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:8000";
 
-// An SSE "error" event, which ChatPanel renders as an assistant message
+// One SSE event as a complete response
+function sseEvent(event: object, status: number) {
+  return new Response(`data: ${JSON.stringify(event)}\n\n`, {
+    status,
+    headers: { "Content-Type": "text/event-stream" },
+  });
+}
+
 function sseError(message: string, status: number) {
-  return new Response(
-    `data: ${JSON.stringify({ type: "error", message })}\n\n`,
-    { status, headers: { "Content-Type": "text/event-stream" } },
-  );
+  return sseEvent({ type: "error", message }, status);
 }
 
 export async function POST(req: Request) {
@@ -57,6 +61,16 @@ export async function POST(req: Request) {
         `You're sending messages quickly. Please wait ${retryAfter} seconds and try again.`,
         429,
       );
+    }
+
+    if (response.status === 409) {
+      const body = await response.json().catch(() => null);
+      if (body?.detail?.code === "conversation_full") {
+        return sseEvent(
+          { type: "conversation_full", message: body.detail.message },
+          409,
+        );
+      }
     }
 
     if (!response.ok || !response.body) {

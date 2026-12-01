@@ -133,4 +133,5 @@ export type ChatHistoryResponse = {
   conversationId: string;
   messages: { role: "user" | "assistant"; content: string }[];
   pendingConfirmation: Elicitation | null;
+  conversationFull: boolean;
 };

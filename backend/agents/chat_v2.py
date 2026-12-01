@@ -16,6 +16,7 @@ from uuid import UUID
 from langchain_core.runnables import RunnableConfig
 from langgraph.types import Command
 from agents.models import PendingConfirmation
+from agents.graph.state import MAX_STORED_MESSAGES
 
 NODE_STATUS_MESSAGES = {
     "orchestrator": "Understanding your question...",
@@ -39,6 +40,12 @@ def make_thread_id(clerk_user_id: str, conversation_id: UUID) -> str:
     another user's conversation by guessing its conversationId.
     """
     return f"{clerk_user_id}:{conversation_id}"
+
+
+def conversation_is_full(messages: list[ChatMessage]) -> bool:
+    """A new turn adds two messages (the user's and the reply), so a
+    conversation is full once there isn't room for both."""
+    return len(messages) + 2 > MAX_STORED_MESSAGES
 
 
 async def get_chat_history(
