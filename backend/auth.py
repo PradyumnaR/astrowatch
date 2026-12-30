@@ -30,8 +30,6 @@ def require_user(request: Request) -> str:
         ),
     )
 
-    print(state)
-
     if not state.is_signed_in:
         raise HTTPException(
             status_code=401,
