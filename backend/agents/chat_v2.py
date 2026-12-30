@@ -17,6 +17,7 @@ from langchain_core.runnables import RunnableConfig
 from langgraph.types import Command
 from agents.models import PendingConfirmation
 from agents.graph.state import MAX_STORED_MESSAGES
+from agents.memory.episodes import schedule_episode_update
 
 NODE_STATUS_MESSAGES = {
     "orchestrator": "Understanding your question...",
@@ -26,6 +27,7 @@ NODE_STATUS_MESSAGES = {
     "calendar_plan": "Checking your calendar...",
     "calendar_execute": "Updating your calendar...",
     "report_writer": "Writing your answer...",
+    "recall": "Checking past conversations...",
 }
 
 REDUCER_FIELDS = get_reducer_fields(AgentState)
@@ -63,7 +65,13 @@ async def get_chat_history(
     return messages, pending
 
 
-async def _stream_graph(graph_input: AgentState | Command, config: RunnableConfig):
+async def _stream_graph(
+    graph_input: AgentState | Command,
+    config: RunnableConfig,
+    thread_id: str,
+    clerk_user_id: str | None,
+    conversation_id: UUID,
+):
     """Runs the graph and converts its stream into SSE events."""
     final_state = {}
     seen_report_writer_start = False
@@ -165,9 +173,15 @@ async def _stream_graph(graph_input: AgentState | Command, config: RunnableConfi
     }
     print(f"[stream_chat_v2]   → yielding final event: {final_event}")
     yield f"data: {json.dumps(final_event)}\n\n"
+    # The answer has been fully sent: update this conversation's long-term
+    # memory in the background (paused turns returned earlier, above)
+    if clerk_user_id:
+        schedule_episode_update(clerk_user_id, conversation_id, thread_id)
 
 
-async def stream_resume_v2(thread_id: str, choice: str):
+async def stream_resume_v2(
+    thread_id: str, choice: str, clerk_user_id: str, conversation_id: UUID
+):
     """Continue a paused thread with the user's choice.
 
     No new input: selected_pass, clerk_user_id and the pending action all
@@ -177,13 +191,16 @@ async def stream_resume_v2(thread_id: str, choice: str):
     """
     print(f"\n[stream_chat_v2] Resuming thread {thread_id}")
     config: RunnableConfig = {"configurable": {"thread_id": thread_id}}
-    async for event in _stream_graph(Command(resume=choice), config):
+    async for event in _stream_graph(
+        Command(resume=choice), config, thread_id, clerk_user_id, conversation_id
+    ):
         yield event
 
 
 async def stream_chat_with_tools_v2(
     message: str,
     thread_id: str,
+    conversation_id: UUID,
     location: Location | None = None,
     selected_pass: SatellitePass | None = None,
     clerk_user_id: str | None = None,
@@ -208,9 +225,18 @@ async def stream_chat_with_tools_v2(
         "errors": None,
         "guardrail_events": None,
         "final_response": None,
+        "memories": None,
     }
 
     # Tells the checkpointer which saved conversation to load and update
-    config: RunnableConfig = {"configurable": {"thread_id": thread_id}}
-    async for event in _stream_graph(initial_state, config):
+    config: RunnableConfig = {
+        "configurable": {
+            "thread_id": thread_id,
+            "clerk_user_id": clerk_user_id,
+            "conversation_id": conversation_id,
+        }
+    }
+    async for event in _stream_graph(
+        initial_state, config, thread_id, clerk_user_id, conversation_id
+    ):
         yield event

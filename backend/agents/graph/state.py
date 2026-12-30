@@ -169,6 +169,8 @@ class AgentState(TypedDict):
     # got corrected). Deliberately separate from `errors`, which
     # chat_v2.py surfaces to the user as "something went wrong".
     guardrail_events: Annotated[list[str] | None, per_turn_list]
+    # Summaries from the user's other conversations, set by the recall node each turn.
+    memories: list[str] | None
 
 
 # Every Pydantic model stored anywhere in AgentState must be listed here,

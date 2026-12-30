@@ -1,4 +1,5 @@
 import os
+import logging
 
 from uuid import UUID
 from fastapi import Depends, FastAPI, HTTPException
@@ -50,6 +51,15 @@ from shared.checkpointer import checkpointer_lifespan
 from agents.graph.graph import graph_lifespan
 
 from shared.rate_limit import chat_rate_limit
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    force=True,
+)
+logging.getLogger("httpx").setLevel(
+    logging.WARNING
+)  # stops httpx logging full URLs, which include API keys
 
 load_dotenv()
 
@@ -280,6 +290,7 @@ async def agents_chat_v2_stream(
         stream_chat_with_tools_v2(
             message=request.message,
             thread_id=thread_id,
+            conversation_id=request.conversationId,
             location=request.location,
             selected_pass=request.selectedPass,
             clerk_user_id=clerk_user_id,
@@ -325,7 +336,12 @@ async def agents_chat_v2_resume(
         )
 
     return StreamingResponse(
-        stream_resume_v2(thread_id, request.choice),
+        stream_resume_v2(
+            thread_id,
+            request.choice,
+            clerk_user_id=clerk_user_id,
+            conversation_id=request.conversationId,
+        ),
         media_type="text/event-stream",
         headers=SSE_HEADERS,
     )

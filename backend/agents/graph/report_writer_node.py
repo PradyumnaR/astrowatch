@@ -7,6 +7,7 @@ that agent wasn't called (single-intent query) or because it failed.
 from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import HumanMessage, SystemMessage
 
+from agents.memory.recall import MEMORY_PROMPT_RULES, format_memories
 from agents.graph.state import AgentState
 from utils.format_to_client_time import format_to_client_time
 from agents.models import ChatMessage
@@ -69,6 +70,15 @@ mentioned in the question is the first pass in the list that starts \
 after it. If no later pass is in the list, say so plainly — never \
 present a pass you already described as if it were a new one.
 """
+
+REPORT_MEMORY_RULES = (
+    f"{MEMORY_PROMPT_RULES} "
+    "You may mention a relevant note naturally (for example, 'since you watched from "
+    "Griffith Park last time'), but never invent past details that are not in the notes, "
+    "and never let a note override the current pass, weather or calendar data. "
+    "Pass times and visibility are always for the location currently selected in the app; "
+    "if a note refers to a different place, say so and suggest selecting that location."
+)
 
 _writer_model = ChatAnthropic(
     model_name=REPORT_WRITER_MODEL,
@@ -227,14 +237,20 @@ def _format_context(state: AgentState) -> str:
 
 
 async def report_writer_node(state: AgentState) -> dict:
-    context = _format_context(state)
+    prompt = _format_context(state)
     full_content = ""
+
+    memory_block = format_memories(state.get("memories"))
+    if memory_block:
+        prompt = f"{memory_block}\n\n{prompt}"
 
     try:
         async for chunk in _writer_model.astream(
             [
-                SystemMessage(content=REPORT_WRITER_SYSTEM_PROMPT),
-                HumanMessage(content=context),
+                SystemMessage(
+                    content=f"{REPORT_WRITER_SYSTEM_PROMPT}\n\n{REPORT_MEMORY_RULES}"
+                ),
+                HumanMessage(content=prompt),
             ]
         ):
             piece = chunk.content

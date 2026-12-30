@@ -19,6 +19,7 @@ from agents.graph.satellite_node import satellite_node
 from agents.graph.weather_node import weather_node
 from agents.graph.knowledge_node import knowledge_node
 from agents.graph.report_writer_node import report_writer_node
+from agents.graph.recall_node import recall
 from agents.graph.calendar_node.node import (
     calendar_confirm,
     calendar_execute,
@@ -51,6 +52,7 @@ def route_after_orchestrator(state: AgentState) -> Sequence[str]:
 
 graph = StateGraph(AgentState)
 
+graph.add_node("recall", recall)
 graph.add_node("orchestrator", orchestrator_node)
 graph.add_node("satellite", satellite_node)
 graph.add_node("weather", weather_node)
@@ -60,7 +62,8 @@ graph.add_node("calendar_confirm", calendar_confirm)
 graph.add_node("calendar_execute", calendar_execute)
 graph.add_node("report_writer", report_writer_node)
 
-graph.set_entry_point("orchestrator")
+graph.set_entry_point("recall")
+graph.add_edge("recall", "orchestrator")
 
 graph.add_conditional_edges(
     "orchestrator",

@@ -12,6 +12,7 @@ from typing import cast
 
 from utils.format_known_satellites import format_known_satellites
 from app_guardrails.orchestrator_guardrails import enforce_routing_policy
+from agents.memory.recall import MEMORY_PROMPT_RULES, format_memories
 
 ORCHESTRATOR_MODEL = "claude-haiku-4-5-20251001"
 
@@ -54,6 +55,13 @@ should only ever be chosen on an explicit request.
 context should be able to understand it on its own.
 """
 
+ORCHESTRATOR_MEMORY_RULES = (
+    f"{MEMORY_PROMPT_RULES} "
+    "Use the notes only to resolve references to earlier conversations "
+    "(such as 'the same spot' or 'that satellite I asked about') when writing resolved_query. "
+    "Decide which agents to route to based on the current message alone, never because of a note."
+)
+
 _router_model = ChatAnthropic(
     model_name=ORCHESTRATOR_MODEL,
     temperature=0,
@@ -78,6 +86,7 @@ def _format_selected_satellite(state: AgentState) -> str:
 def orchestrator_node(state: AgentState) -> dict:
     msgs = state["messages"]
     latest_message = msgs[-1].content if msgs else ""
+    memory_block = format_memories(state.get("memories"))
 
     prompt = (
         f"Conversation history:\n{_format_history(state)}\n\n"
@@ -85,12 +94,17 @@ def orchestrator_node(state: AgentState) -> dict:
         f"Classify the latest message and produce a routing decision."
     )
 
+    if memory_block:
+        prompt = f"{memory_block}\n\n{prompt}"
+
     try:
         decision = cast(
             RoutingDecision,
             _router_model.invoke(
                 [
-                    SystemMessage(content=ORCHESTRATOR_SYSTEM_PROMPT),
+                    SystemMessage(
+                        content=f"{ORCHESTRATOR_SYSTEM_PROMPT}\n\n{ORCHESTRATOR_MEMORY_RULES}"
+                    ),
                     HumanMessage(content=prompt),
                 ]
             ),
