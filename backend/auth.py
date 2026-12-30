@@ -14,9 +14,12 @@ every request.
 """
 
 import os
+import logging
 
 from fastapi import HTTPException, Request
 from clerk_backend_api import authenticate_request, AuthenticateRequestOptions
+
+log = logging.getLogger(__name__)
 
 
 def require_user(request: Request) -> str:
@@ -29,6 +32,9 @@ def require_user(request: Request) -> str:
             accepts_token=["session_token"],
         ),
     )
+
+    if not state.is_signed_in:
+        log.warning("Clerk auth failed: %s", state.reason)
 
     if not state.is_signed_in:
         raise HTTPException(
