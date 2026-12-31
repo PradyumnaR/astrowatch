@@ -378,7 +378,7 @@ export default function PassTable() {
                                 : loading
                                   ? "border-aw-border text-aw-text-muted cursor-wait"
                                   : locked
-                                    ? "border-aw-amber/30 text-aw-amber/60 bg-aw-amber/6"
+                                    ? "border-aw-amber/30 text-aw-amber bg-aw-amber/6"
                                     : "border-aw-border text-aw-text-muted hover:text-aw-teal hover:border-aw-teal/40"
                             }`}
                         >
@@ -450,7 +450,7 @@ function SortableHead({
       className={`text-[10px] font-medium uppercase
         tracking-widest cursor-pointer select-none
         transition-colors
-        ${active ? "text-aw-purple" : "text-aw-text-muted hover:text-aw-text-sec"}`}
+        ${active ? "text-aw-accent" : "text-aw-text-muted hover:text-aw-text-sec"}`}
     >
       {label}{" "}
       <span className="text-[10px]">

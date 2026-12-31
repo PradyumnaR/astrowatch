@@ -23,7 +23,7 @@ export function getSourceBadge(source: string) {
   return (
     SOURCE_BADGES[source] ?? {
       label: source,
-      color: "text-aw-purple bg-aw-purple/10 border-aw-purple/20",
+      color: "text-aw-accent bg-aw-accent/10 border-aw-accent/20",
     }
   );
 }

@@ -18,7 +18,7 @@ export default function SidebarTabs() {
             text-[11px] font-medium transition-colors
             ${
               activeTab === "browse"
-                ? "bg-aw-purple/20 text-aw-purple"
+                ? "bg-aw-accent/15 text-aw-accent"
                 : "text-aw-text-muted hover:text-aw-text-sec"
             }`}
         >
@@ -30,7 +30,7 @@ export default function SidebarTabs() {
             text-[11px] font-medium transition-colors
             ${
               activeTab === "my-satellites"
-                ? "bg-aw-purple/20 text-aw-purple"
+                ? "bg-aw-accent/15 text-aw-accent"
                 : "text-aw-text-muted hover:text-aw-text-sec"
             }`}
         >

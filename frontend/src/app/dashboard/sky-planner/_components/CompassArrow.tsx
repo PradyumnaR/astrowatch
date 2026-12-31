@@ -64,7 +64,7 @@ export default function CompassArrow({
           style={{ transform: `rotate(${displayRotation}deg)` }}
         >
           <svg viewBox="0 0 150 150" className="w-full h-full">
-            <path d="M75 18 L85 82 L75 70 L65 82 Z" fill="#7c6ff7" />
+            <path d="M75 18 L85 82 L75 70 L65 82 Z" className="fill-aw-accent" />
           </svg>
         </div>
         <div className="absolute left-1/2 top-1/2 w-2 h-2 rounded-full bg-aw-text -translate-x-1/2 -translate-y-1/2 ring-4 ring-aw-bg" />

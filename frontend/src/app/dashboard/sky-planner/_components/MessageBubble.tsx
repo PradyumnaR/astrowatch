@@ -17,7 +17,7 @@ export default function MessageBubble({ msg }: { msg: ChatMessage }) {
             ${
               isUser
                 ? "bg-aw-tint text-aw-text-muted"
-                : "bg-aw-purple/20 text-aw-purple border border-aw-purple/25"
+                : "bg-aw-accent/20 text-aw-accent border border-aw-accent/25"
             }`}
       >
         {isUser ? "User" : "AI"}
@@ -29,7 +29,7 @@ export default function MessageBubble({ msg }: { msg: ChatMessage }) {
             rounded-2xl text-[13px] leading-relaxed
             ${
               isUser
-                ? "bg-aw-purple/15 text-aw-purple border border-aw-purple/20"
+                ? "bg-aw-accent/15 text-aw-accent border border-aw-accent/20"
                 : "bg-aw-tint text-aw-text-sec border border-aw-border"
             }`}
       >

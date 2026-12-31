@@ -107,7 +107,7 @@ export default function RagPanel() {
           {description && (
             <div
               className="flex flex-col gap-2
-              bg-aw-tint border border-aw-border
+              bg-aw-surface border border-aw-border
               rounded-xl p-3"
             >
               {/* source badge */}
@@ -137,8 +137,7 @@ export default function RagPanel() {
                   href={description.metadata.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[10px] text-aw-purple/70
-                    hover:text-aw-purple transition-colors
+                  className="text-[10px] text-aw-accent
                     self-start"
                 >
                   Read more →
@@ -178,9 +177,9 @@ function NewsItem({ chunk }: { chunk: KnowledgeChunk }) {
       target="_blank"
       rel="noopener noreferrer"
       className="flex flex-col gap-1
-          bg-aw-tint border border-aw-border
+          bg-aw-surface border border-aw-border
           rounded-lg px-3 py-2
-          hover:bg-aw-tint-hover transition-colors
+          hover:border-aw-accent/50 transition-colors
           group"
     >
       {/* title */}

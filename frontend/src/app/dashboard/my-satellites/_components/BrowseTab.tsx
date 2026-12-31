@@ -166,7 +166,7 @@ export default function BrowseTab() {
               font-medium border transition-colors
               ${
                 category === cat.key
-                  ? "bg-aw-purple/15 border-aw-purple/40 text-aw-purple"
+                  ? "bg-aw-accent/15 border-aw-accent/40 text-aw-accent"
                   : "border-aw-border text-aw-text-muted hover:text-aw-text-sec hover:border-aw-border"
               }`}
           >
@@ -239,8 +239,8 @@ export default function BrowseTab() {
                       : saving
                         ? "border-aw-border text-aw-text-muted cursor-wait"
                         : atLimit
-                          ? "border-aw-amber/30 text-aw-amber/60 bg-aw-amber/6 cursor-pointer"
-                          : "border-aw-purple/35 text-aw-purple bg-aw-purple/8 hover:bg-aw-purple/15"
+                          ? "border-aw-amber/30 text-aw-amber bg-aw-amber/6 cursor-pointer"
+                          : "border-aw-accent/35 text-aw-accent bg-aw-accent/8 hover:bg-aw-accent/15"
                   }`}
                   >
                     {saved

@@ -63,7 +63,7 @@ export default function Markdown({ text }: { text: string }) {
        items-start"
           >
             <span
-              className="text-aw-purple mt-0.5
+              className="text-aw-accent mt-0.5
          flex-shrink-0"
             >
               •
@@ -87,7 +87,7 @@ export default function Markdown({ text }: { text: string }) {
         blockquote: ({ children }) => (
           <blockquote
             className="border-l-2
-       border-aw-purple pl-3 my-2
+       border-aw-accent pl-3 my-2
        text-aw-text-sec italic"
           >
             {children}

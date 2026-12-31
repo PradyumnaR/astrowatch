@@ -34,13 +34,13 @@ export default function ServerCard({
   const revokedCount = keys.length - activeKeys.length;
 
   return (
-    <div className="bg-aw-tint border border-aw-border rounded-xl p-4 flex flex-col gap-4">
+    <div className="bg-aw-surface border border-aw-border rounded-xl p-4 flex flex-col gap-4">
       {/* header */}
       <div className="flex items-start gap-3">
         <div
           className="w-8 h-8 rounded-lg flex-shrink-0
-            bg-aw-purple/15 border border-aw-purple/25
-            flex items-center justify-center text-aw-purple"
+            bg-aw-accent/15 border border-aw-accent/25
+            flex items-center justify-center text-aw-accent"
         >
           <Icon size={15} />
         </div>
@@ -126,7 +126,7 @@ export default function ServerCard({
               onClick={() => onGenerate(server.name)}
               disabled={isGenerating}
               className="flex items-center gap-1 text-[10px] font-medium
-                text-aw-purple hover:text-aw-purple/80
+                text-aw-accent hover:text-aw-accent/80
                 disabled:opacity-50 disabled:cursor-not-allowed
                 transition-colors cursor-pointer"
             >
@@ -141,9 +141,9 @@ export default function ServerCard({
             onClick={() => onGenerate(server.name)}
             disabled={isGenerating}
             className="w-full py-2 rounded-lg
-              bg-aw-purple/15 border border-aw-purple/25
-              text-[11px] font-medium text-aw-purple
-              hover:bg-aw-purple/25
+              bg-aw-accent/15 border border-aw-accent/25
+              text-[11px] font-medium text-aw-accent
+              hover:bg-aw-accent/25
               disabled:opacity-50 disabled:cursor-not-allowed
               transition-colors cursor-pointer
               flex items-center justify-center gap-1.5"

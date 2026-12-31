@@ -23,9 +23,9 @@ export default function PassItem({
         "w-full text-left rounded-xl p-2.5",
         "border transition-colors cursor-pointer",
         isSelected
-          ? "border-aw-purple bg-aw-purple/5"
-          : "border-aw-border bg-aw-tint" +
-            " hover:bg-aw-tint-hover hover:border-aw-border",
+          ? "border-aw-accent bg-aw-surface"
+          : "border-aw-border bg-aw-surface" +
+            " hover:border-aw-accent/50",
       ].join(" ")}
     >
       {/* name + score */}

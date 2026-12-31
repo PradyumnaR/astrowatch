@@ -190,7 +190,7 @@ function StatCard({
   note?: string;
 }) {
   return (
-    <div className="bg-aw-tint border border-aw-border rounded-xl px-3.5 py-3">
+    <div className="bg-aw-surface border border-aw-border rounded-xl px-3.5 py-3">
       <div className="flex items-center gap-1.5 text-aw-text-muted">
         {icon}
         <span className="text-[10px] font-medium tracking-widest uppercase">
@@ -223,7 +223,7 @@ function ConnectSnippet() {
   );
 
   return (
-    <div className="bg-aw-tint border border-aw-border rounded-xl p-4 flex flex-col gap-2">
+    <div className="bg-aw-surface border border-aw-border rounded-xl p-4 flex flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
         <div className="flex flex-col gap-0.5">
           <p className="text-[13px] font-medium text-aw-text">

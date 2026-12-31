@@ -24,7 +24,7 @@ export default function UpgradeModal({
       <div
         className="fixed z-50 top-1/2 left-1/2
         -translate-x-1/2 -translate-y-1/2
-        w-[340px] bg-aw-bg
+        w-[340px] bg-aw-surface
         border border-aw-border rounded-2xl
         p-6 flex flex-col gap-4 shadow-2xl"
       >
@@ -53,7 +53,7 @@ export default function UpgradeModal({
         <button
           onClick={onClose}
           className="w-full py-2 rounded-xl
-            bg-aw-tint-hover border border-aw-border
+            bg-aw-tint border border-aw-border
             text-[12px] font-medium text-aw-text-sec
             hover:bg-aw-tint-hover hover:text-aw-text
             transition-colors"

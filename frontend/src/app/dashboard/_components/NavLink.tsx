@@ -22,8 +22,8 @@ export default function NavLink({
       className={[
         "px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors",
         isActive
-          ? "bg-aw-purple/15 text-aw-purple"
-          : "text-aw-text-sec hover:text-aw-text hover:bg-aw-tint",
+          ? "bg-aw-accent/15 text-aw-accent"
+          : "text-aw-text-sec hover:text-aw-text hover:bg-aw-tint-hover",
       ].join(" ")}
     >
       {children}

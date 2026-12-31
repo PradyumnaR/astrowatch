@@ -33,7 +33,7 @@ export default function NewKeyModal({
         aria-label={`New ${server.displayName} API key`}
         className="fixed z-50 top-1/2 left-1/2
           -translate-x-1/2 -translate-y-1/2
-          w-[min(560px,calc(100vw-32px))] bg-aw-bg
+          w-[min(560px,calc(100vw-32px))] bg-aw-surface
           border border-aw-border rounded-2xl
           p-6 flex flex-col gap-4 shadow-2xl"
       >
@@ -87,9 +87,9 @@ export default function NewKeyModal({
         <button
           onClick={onClose}
           className="w-full py-2 rounded-xl
-            bg-aw-purple/20 border border-aw-purple/30
-            text-[12px] font-medium text-aw-purple
-            hover:bg-aw-purple/30 transition-colors cursor-pointer"
+            bg-aw-accent/20 border border-aw-accent/30
+            text-[12px] font-medium text-aw-accent
+            hover:bg-aw-accent/30 transition-colors cursor-pointer"
         >
           I&apos;ve saved it — close
         </button>

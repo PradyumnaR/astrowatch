@@ -94,9 +94,7 @@ export default function PassList() {
           );
         }
         // flatten, add viewingScore, sort best first
-        const rawPasses: SatellitePass[] = passResults.flatMap(
-          (r) => r.passes,
-        );
+        const rawPasses: SatellitePass[] = passResults.flatMap((r) => r.passes);
         const hourly = weatherOm?.hourly;
 
         if (
@@ -159,9 +157,7 @@ export default function PassList() {
         }
       } catch (err) {
         console.error("Unable to fetch passes and weather data", err);
-        setPassesError(
-          "Couldn't load pass data right now. Try again shortly.",
-        );
+        setPassesError("Couldn't load pass data right now. Try again shortly.");
       } finally {
         setLoadingPasses(false);
       }
@@ -198,7 +194,7 @@ export default function PassList() {
           text-[11px] font-medium transition-colors
           ${
             activeTab === "default"
-              ? "bg-aw-purple/20 text-aw-purple"
+              ? "bg-aw-accent/15 text-aw-accent"
               : "text-aw-text-muted hover:text-aw-text-sec"
           }`}
         >
@@ -210,7 +206,7 @@ export default function PassList() {
           text-[11px] font-medium transition-colors
           ${
             activeTab === "my-passes"
-              ? "bg-aw-purple/20 text-aw-purple"
+              ? "bg-aw-accent/15 text-aw-accent"
               : "text-aw-text-muted hover:text-aw-text-sec"
           }`}
         >
@@ -243,9 +239,7 @@ export default function PassList() {
                 </p>
               )}
               {passesError && (
-                <p className="text-aw-amber text-[11px] pt-2">
-                  {passesError}
-                </p>
+                <p className="text-aw-amber text-[11px] pt-2">{passesError}</p>
               )}
             </div>
           )}

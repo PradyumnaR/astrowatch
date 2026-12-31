@@ -47,8 +47,8 @@ function AuthButtons() {
       </SignInButton>
       <SignUpButton mode="modal">
         <button
-          className="h-8 px-3 rounded-lg bg-aw-purple/20 border border-aw-purple/30
-            text-[13px] font-medium text-aw-purple hover:bg-aw-purple/30 transition-colors"
+          className="h-8 px-3 rounded-lg bg-aw-accent/20 border border-aw-accent/30
+            text-[13px] font-medium text-aw-accent hover:bg-aw-accent/30 transition-colors"
         >
           Sign up
         </button>
@@ -92,11 +92,11 @@ export default function NavBar() {
         onClick={handleNavigation}
       >
         <div
-          className="w-7 h-7 rounded-lg bg-aw-purple/20
-            border border-aw-purple/30
+          className="w-7 h-7 rounded-lg bg-aw-accent/20
+            border border-aw-accent/30
             flex items-center justify-center"
         >
-          <div className="w-2 h-2 rounded-full bg-aw-purple" />
+          <div className="w-2 h-2 rounded-full bg-aw-accent" />
         </div>
         AstroWatch
       </div>
@@ -145,7 +145,7 @@ export default function NavBar() {
             id="mobile-nav-panel"
             aria-label="Mobile navigation"
             className="fixed top-[50px] left-0 right-0 z-40 md:hidden
-              bg-aw-bg border-b border-aw-border
+              bg-aw-surface border-b border-aw-border
               flex flex-col gap-1 p-3 shadow-2xl"
           >
             {NAV_LINKS.map(({ href, label }) => (

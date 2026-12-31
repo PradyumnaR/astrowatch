@@ -18,7 +18,7 @@ export default function PassesPanelTabs() {
             text-[11px] font-medium transition-colors
             ${
               activeTab === "upcoming"
-                ? "bg-aw-purple/20 text-aw-purple"
+                ? "bg-aw-accent/15 text-aw-accent"
                 : "text-aw-text-muted hover:text-aw-text-sec"
             }`}
         >
@@ -30,7 +30,7 @@ export default function PassesPanelTabs() {
             text-[11px] font-medium transition-colors
             ${
               activeTab === "history"
-                ? "bg-aw-purple/20 text-aw-purple"
+                ? "bg-aw-accent/15 text-aw-accent"
                 : "text-aw-text-muted hover:text-aw-text-sec"
             }`}
         >

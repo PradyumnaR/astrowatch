@@ -16,7 +16,7 @@ export default function LocationDetector() {
       </p>
 
       <div
-        className="flex items-center gap-3 bg-aw-tint
+        className="flex items-center gap-3 bg-aw-surface
         border border-aw-border rounded-xl p-3"
       >
         {/* icon — changes per status */}
@@ -50,7 +50,7 @@ export default function LocationDetector() {
               </p>
               <p className="text-[11px] text-aw-text-muted mt-0.5">
                 {locationStatus === "denied" || locationStatus === "error" ? (
-                  <span className="text-red-400/70">
+                  <span className="text-red-400">
                     Using default ·{" "}
                     <button
                       onClick={fetchLocation}
@@ -77,7 +77,7 @@ export default function LocationDetector() {
 function iconBg(status: LocationStatus): string {
   switch (status) {
     case "detecting":
-      return "bg-aw-purple/15";
+      return "bg-aw-accent/15";
     case "detected":
       return "bg-aw-teal/12";
     case "denied":
@@ -91,7 +91,7 @@ function StatusIcon({ status }: { status: LocationStatus }) {
     case "detecting":
       return (
         <span
-          className="text-aw-purple text-sm
+          className="text-aw-accent text-sm
         animate-spin inline-block"
         >
           ↻

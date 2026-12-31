@@ -161,7 +161,11 @@ function LiveMap({
         type: "line",
         source: "sat-path-traveled",
         layout: { "line-join": "round", "line-cap": "round" },
-        paint: { "line-color": "#7c6ff7", "line-width": 2, "line-opacity": 0.3 },
+        paint: {
+          "line-color": "#7c6ff7",
+          "line-width": 2,
+          "line-opacity": 0.3,
+        },
       });
 
       map.addSource("sat-path-upcoming", { type: "geojson", data: EMPTY_LINE });
@@ -187,7 +191,7 @@ function LiveMap({
 
     const satMarkerEl = document.createElement("div");
     satMarkerEl.className =
-      "w-3.5 h-3.5 rounded-full bg-aw-purple ring-2 ring-white shadow-md";
+      "w-3.5 h-3.5 rounded-full bg-aw-accent ring-2 ring-white shadow-md";
     satMarkerRef.current = new maplibregl.Marker({ element: satMarkerEl })
       .setLngLat([location.lng, location.lat])
       .addTo(map);
@@ -228,12 +232,12 @@ function LiveMap({
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapLoaded) return;
-    const traveledSource = map.getSource(
-      "sat-path-traveled",
-    ) as maplibregl.GeoJSONSource | undefined;
-    const upcomingSource = map.getSource(
-      "sat-path-upcoming",
-    ) as maplibregl.GeoJSONSource | undefined;
+    const traveledSource = map.getSource("sat-path-traveled") as
+      | maplibregl.GeoJSONSource
+      | undefined;
+    const upcomingSource = map.getSource("sat-path-upcoming") as
+      | maplibregl.GeoJSONSource
+      | undefined;
     if (!traveledSource || !upcomingSource) return;
 
     if (!positions?.length) {
@@ -320,7 +324,7 @@ export default function SatelliteMapCompass() {
       onClick={() =>
         setPreview(isPreviewing ? null : buildPreviewScenario(location))
       }
-      className="flex items-center cursor-pointer text-[11px] text-aw-text-muted hover:text-aw-purple underline decoration-dotted"
+      className="flex items-center cursor-pointer text-[11px] text-aw-text-muted hover:text-aw-accent underline decoration-dotted"
       title="Shows the map + compass with synthetic data — no real pass or API calls involved."
     >
       {isPreviewing ? "Exit preview" : "Preview map"}
@@ -350,7 +354,7 @@ export default function SatelliteMapCompass() {
 
         {phase === "upcoming" && (
           <>
-            <div className="text-4xl font-semibold text-aw-purple tabular-nums">
+            <div className="text-4xl font-semibold text-aw-accent tabular-nums">
               {formatCountdown(effectivePass.startUTC - nowSec)}
             </div>
             <div className="flex gap-5 text-[12px] text-aw-text-sec tabular-nums">
@@ -422,7 +426,7 @@ export default function SatelliteMapCompass() {
 
         <button
           onClick={() => setCompassOpen((open) => !open)}
-          className="cursor-pointer rounded-full bg-aw-bg/90 backdrop-blur-sm border border-aw-border p-1.5 text-aw-text-muted hover:text-aw-purple transition-colors"
+          className="cursor-pointer rounded-full bg-aw-bg/90 backdrop-blur-sm border border-aw-border p-1.5 text-aw-text-muted hover:text-aw-accent transition-colors"
           title={compassOpen ? "Hide compass" : "Show compass"}
         >
           {compassOpen ? <X size={14} /> : <Compass size={14} />}
@@ -434,7 +438,7 @@ export default function SatelliteMapCompass() {
               <>
                 <button
                   onClick={requestAccess}
-                  className="h-8 px-3 rounded-lg border border-aw-purple/45 bg-aw-purple/15 text-aw-purple text-[11px] font-medium hover:bg-aw-purple/25 transition-colors cursor-pointer"
+                  className="h-8 px-3 rounded-lg border border-aw-accent/45 bg-aw-accent/15 text-aw-accent text-[11px] font-medium hover:bg-aw-accent/25 transition-colors cursor-pointer"
                 >
                   Enable compass
                 </button>
@@ -466,7 +470,7 @@ export default function SatelliteMapCompass() {
                 )}
 
                 <div className="w-full">
-                  <div className="text-[16px] font-semibold text-aw-purple tabular-nums leading-none text-center">
+                  <div className="text-[16px] font-semibold text-aw-accent tabular-nums leading-none text-center">
                     {Math.round(liveEl)}°
                   </div>
                   <div className="text-[9px] text-aw-text-muted mt-0.5 text-center">
@@ -478,7 +482,7 @@ export default function SatelliteMapCompass() {
                         key={i}
                         className={`flex-1 h-0.5 rounded-full ${
                           i < Math.round(liveEl / 9)
-                            ? "bg-aw-purple"
+                            ? "bg-aw-accent"
                             : "bg-aw-tint-hover"
                         }`}
                       />

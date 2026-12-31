@@ -57,9 +57,9 @@ export default function MySatellitesTab() {
           <div
             key={sat.noradId}
             className="flex items-center gap-3
-            bg-aw-tint border border-aw-border
+            bg-aw-surface border border-aw-border
             rounded-xl px-3 py-2.5
-            hover:bg-aw-tint-hover transition-colors"
+            hover:border-aw-accent/50 transition-colors"
           >
             {/* color dot */}
             <div

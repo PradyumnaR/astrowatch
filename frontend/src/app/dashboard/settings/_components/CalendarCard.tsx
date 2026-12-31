@@ -37,13 +37,13 @@ export default function CalendarCard() {
   const connected = status?.connected ?? false;
 
   return (
-    <div className="bg-aw-tint border border-aw-border rounded-xl p-4 flex flex-col gap-4">
+    <div className="bg-aw-surface border border-aw-border rounded-xl p-4 flex flex-col gap-4">
       {/* header */}
       <div className="flex items-start gap-3">
         <div
           className="w-8 h-8 rounded-lg flex-shrink-0
-            bg-aw-purple/15 border border-aw-purple/25
-            flex items-center justify-center text-aw-purple"
+            bg-aw-accent/15 border border-aw-accent/25
+            flex items-center justify-center text-aw-accent"
         >
           <CalendarDays size={15} />
         </div>
@@ -108,7 +108,7 @@ export default function CalendarCard() {
           <a
             href="/api/calendar/connect"
             className="flex-shrink-0 text-[10px] font-medium
-              text-aw-purple hover:text-aw-purple/80
+              text-aw-accent hover:text-aw-accent/80
               transition-colors cursor-pointer"
           >
             Reconnect
@@ -118,9 +118,9 @@ export default function CalendarCard() {
         <a
           href="/api/calendar/connect"
           className="w-full py-2 rounded-lg
-            bg-aw-purple/15 border border-aw-purple/25
-            text-[11px] font-medium text-aw-purple
-            hover:bg-aw-purple/25 transition-colors cursor-pointer
+            bg-aw-accent/15 border border-aw-accent/25
+            text-[11px] font-medium text-aw-accent
+            hover:bg-aw-accent/25 transition-colors cursor-pointer
             flex items-center justify-center gap-1.5"
         >
           <ExternalLink size={12} />

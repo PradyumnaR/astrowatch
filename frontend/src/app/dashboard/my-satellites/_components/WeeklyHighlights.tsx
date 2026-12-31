@@ -127,7 +127,7 @@ function HighlightCard({
 
   return (
     <div
-      className="bg-aw-tint border border-aw-border
+      className="bg-aw-surface border border-aw-border
       rounded-xl p-3 mb-2"
     >
       {/* header */}
